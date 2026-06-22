@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - JRP System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            position: relative;
+        }
+
+        .left-side {
+            background: linear-gradient(rgba(17, 91, 171, 0.8), rgba(7, 84, 167, 0.8)),
+                        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f');
+            background-size: cover;
+            color: white;
+            padding: 60px;
+        }
+
+        .right-side {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .right-side::after {
+            content: "";
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 120px;
+            height: 120px;
+            background-image: url('https://ezurance.jrp.co.id/assets/jrp-logo-y0vW1lA_.webp');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* ✅ LOGO POJOK KANAN ATAS */
+        .logo-top {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            width: 120px;
+            z-index: 10;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- ✅ LOGO DI POJOK ATAS -->
+<img src="{{ asset('images/logo-jrp.png') }}" class="logo-top" alt="logo-jrp">
+
+<div class="container-fluid">
+    <div class="row vh-100">
+
+        <!-- KIRI -->
+        <div class="col-md-7 left-side d-flex flex-column justify-content-center">
+            <h1 class="fw-bold">JRP Premi Calculator and Management</h1>
+            <p>Melakukan perhitungan dan manajemen premi dengan efektif melalui sistem terintegrasi.</p>
+
+            <br>
+            <h5>VISI</h5>
+            <p>"Menjadi perusahaan asuransi terkemuka di Indonesia"</p>
+
+            <h5>MISI</h5>
+            <p>"Menyediakan produk tepat guna dengan pelayanan prima"</p>
+        </div>
+
+        <!-- KANAN -->
+        <div class="col-md-5 right-side">
+            <div class="login-box">
+                <h3 class="mb-3">Selamat Datang Mila Cuakep</h3>
+                <p class="text-muted">Silakan login untuk masuk</p>
+
+                <form method="POST" action="{{ route('login') }}">
+                @csrf
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}" required>
+                    @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Role</label>
+                    <select name="role" class="form-select @error('role') is-invalid @enderror" required>
+                        <option value="">Pilih Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="karyawan">Karyawan</option>
+                        <option value="pimpinan">Pimpinan</option>
+                    </select>
+                    @error('role') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" required>
+                    @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Masuk</button>
+            </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

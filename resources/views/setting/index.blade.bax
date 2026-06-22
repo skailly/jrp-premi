@@ -1,0 +1,56 @@
+@extends('layouts.app')
+
+@section('title', 'Setting')
+
+@section('content')
+<div class="container py-4">
+    <div class="mb-4">
+        <h3 class="mb-1">Setting</h3>
+        <p class="text-muted mb-0">
+            Menu pengaturan sesuai hak akses pengguna.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        @if(Auth::user()->role === 'admin')
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center py-5">
+                        <h5 class="mb-3">Kelola User</h5>
+                        <p class="text-muted">Tambah, ubah, dan hapus user sistem.</p>
+                        <a href="{{ route('setting.kelola-user') }}" class="btn btn-primary">Buka</a>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center py-5">
+                    <h5 class="mb-3">Panduan</h5>
+                    <p class="text-muted">Lihat petunjuk penggunaan aplikasi.</p>
+                    <a href="{{ route('panduan.index') }}" class="btn btn-success">Buka</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center py-5">
+                    <h5 class="mb-3">Logout</h5>
+                    <p class="text-muted">Keluar dari sistem dengan aman.</p>
+                    <a href="#"
+                       class="btn btn-danger"
+                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+    @csrf
+</form>
+@endsection
