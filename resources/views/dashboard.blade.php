@@ -229,7 +229,7 @@ body{
             Dashboard Premi
         </h3>
         <p class="page-subtitle mb-0">
-            Monitoring seluruh transaksi JP-ASTOR, JP-ASPRI Plus dan JRP-ASDIR
+            Monitoring seluruh perhitungan premi JP-ASTOR, JRP-ASDIR, dan JP-ASPRI Plus.
         </p>
     </div>
 
@@ -314,11 +314,11 @@ body{
             <div class="card stat-card shadow-sm">
                 <div class="card-body">
                     <div class="stat-content">
-                        <small class="text-muted">JP-ASPRI Plus</small>
-                        <h4 class="fw-bold text-success">{{ number_format($totalAspri ?? 0) }}</h4>
+                        <small class="text-muted">JRP-ASDIR</small>
+                        <h4 class="fw-bold text-warning">{{ number_format($totalAsdir ?? 0) }}</h4>
                     </div>
-                    <div class="stat-icon bg-success text-white">
-                        <i class="bi bi-shield-check"></i>
+                    <div class="stat-icon bg-warning text-white">
+                        <i class="bi bi-building"></i>
                     </div>
                 </div>
             </div>
@@ -328,11 +328,11 @@ body{
             <div class="card stat-card shadow-sm">
                 <div class="card-body">
                     <div class="stat-content">
-                        <small class="text-muted">JRP-ASDIR</small>
-                        <h4 class="fw-bold text-warning">{{ number_format($totalAsdir ?? 0) }}</h4>
+                        <small class="text-muted">JP-ASPRI Plus</small>
+                        <h4 class="fw-bold text-success">{{ number_format($totalAspri ?? 0) }}</h4>
                     </div>
-                    <div class="stat-icon bg-warning text-white">
-                        <i class="bi bi-building"></i>
+                    <div class="stat-icon bg-success text-white">
+                        <i class="bi bi-shield-check"></i>
                     </div>
                 </div>
             </div>

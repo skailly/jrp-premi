@@ -650,14 +650,14 @@
                         </div>
                     </div>
 
-                    <div class="summary-action p-3 pt-0">
+                    <!-- <div class="summary-action p-3 pt-0">
                         <a href="{{ route('jrp-asdir.premi.edit', $quotation->id) }}" class="btn btn-warning">
                             <i class="bi bi-pencil-square me-1"></i> Edit
                         </a>
                         <a href="{{ route('jrp-asdir.premi.index') }}" class="btn btn-outline-secondary">
                             <i class="bi bi-arrow-left me-1"></i> Kembali
                         </a>
-                    </div>
+                    </div> -->
                 </div>
             </div>
         </div>

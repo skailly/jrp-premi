@@ -612,9 +612,9 @@
             { key:'platinum', label:'JP-ASPRI PLATINUM', benefits:{ a:100000000, b:100000000, c:10000000, d:2000000, e:10000000 } }
         ],
         executive_plus: [
-            { key:'super_platinum', label:'JP-ASPRI SUPER PLATINUM', benefits:{ a:250000000, b:250000000, c:25000000, d:5000000, e:25000000 } },
-            { key:'mega_platinum', label:'JP-ASPRI MEGA PLATINUM', benefits:{ a:500000000, b:500000000, c:50000000, d:5000000, e:50000000 } },
-            { key:'top_platinum', label:'JP-ASPRI TOP PLATINUM', benefits:{ a:1000000000, b:1000000000, c:100000000, d:5000000, e:50000000 } }
+            { key:'superplatinum', label:'JP-ASPRI SUPER PLATINUM', benefits:{ a:250000000, b:250000000, c:25000000, d:5000000, e:25000000 } },
+            { key:'megaplatinum', label:'JP-ASPRI MEGA PLATINUM', benefits:{ a:500000000, b:500000000, c:50000000, d:5000000, e:50000000 } },
+            { key:'topplatinum', label:'JP-ASPRI TOP PLATINUM', benefits:{ a:1000000000, b:1000000000, c:100000000, d:5000000, e:50000000 } }
         ]
     };
 

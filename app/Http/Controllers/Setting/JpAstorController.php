@@ -62,6 +62,7 @@ class JpAstorController extends Controller
         $quotations = JpAstorQuotation::query()
             ->when($request->filled('search'), function ($query) use ($request) {
                 $search = $request->search;
+
                 $query->where(function ($q) use ($search) {
                     $q->where('quotation_no', 'like', "%{$search}%")
                         ->orWhere('nama_tertanggung', 'like', "%{$search}%")
@@ -79,6 +80,9 @@ class JpAstorController extends Controller
             })
             ->when($request->filled('jenis_pertanggungan'), function ($query) use ($request) {
                 $query->where('jenis_pertanggungan', $request->jenis_pertanggungan);
+            })
+            ->when($request->filled('wilayah'), function ($query) use ($request) {
+                $query->where('wilayah', $request->wilayah);
             })
             ->latest()
             ->paginate(10)

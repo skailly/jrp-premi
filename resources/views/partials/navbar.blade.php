@@ -107,12 +107,18 @@
 }
 
 .main-menu{
-    margin-left:auto;
-    margin-right:1rem;
+    margin-left:0;
+    margin-right:0;
 }
 
 .right-menu{
+    /* margin-left:0; */
     flex-shrink:0;
+}
+
+.navbar-collapse{
+    display:flex;
+    align-items:center;
 }
 
 .dropdown-menu{
@@ -176,8 +182,10 @@
 
         <div class="collapse navbar-collapse" id="navMenu">
 
+          <div class="ms-auto d-flex align-items-center">
+
             @if(Auth::check() && in_array(Auth::user()->role,['admin','karyawan']))
-            <ul class="navbar-nav main-menu">
+            <ul class="navbar-nav me-2">
 
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('jp-astor.*') ? 'active' : '' }}"
@@ -203,7 +211,7 @@
             </ul>
             @endif
 
-            <ul class="navbar-nav right-menu align-items-center">
+            <ul class="navbar-nav align-items-center">
 
                 @if(Auth::check())
 

@@ -419,9 +419,9 @@
 							<i class="bi bi-search me-1"></i>
 							Search
 						</label>
-						<input type="text" name="search" class="form-control" placeholder="Cari nama, kendaraan..." value="{{ request('search') }}">
+						<input type="text" name="search" class="form-control" placeholder="Cari nama, no polisi, jenis, merk kendaraan..." value="{{ request('search') }}">
 					</div>
-					<div class="col-lg-3 col-md-6">
+					<div class="col-lg-2 col-md-6">
 						<label class="form-label">
 							<i class="bi bi-filter-circle me-1"></i>
 							Jenis Pertanggungan
@@ -434,12 +434,24 @@
 					</div>
 					<div class="col-lg-2 col-md-6">
 						<label class="form-label">
+							<i class="bi bi-geo-alt me-1"></i>
+							Wilayah
+						</label>
+						<select name="wilayah" class="form-select">
+							<option value="">Semua</option>
+							<option value="1" @selected(request('wilayah') === '1')>Wilayah 1</option>
+							<option value="2" @selected(request('wilayah') === '2')>Wilayah 2</option>
+							<option value="3" @selected(request('wilayah') === '3')>Wilayah 3</option>
+						</select>
+					</div>
+					<div class="col-lg-2 col-md-6">
+						<label class="form-label">
 							<i class="bi bi-calendar-event me-1"></i>
 							Tanggal Awal
 						</label>
 						<input type="date" name="tanggal_awal" class="form-control" value="{{ request('tanggal_awal') }}">
 					</div>
-					<div class="col-lg-3 col-md-6">
+					<div class="col-lg-2 col-md-6">
 						<label class="form-label">
 							<i class="bi bi-calendar2-range me-1"></i>
 							Tanggal Akhir
@@ -512,11 +524,17 @@
                             <td>
                                 {{ $quotations->firstItem() + $loop->index }}
                             </td>
-                            <td>
-                                <div class="fw-semibold">
-                                    {{ $q->nama_tertanggung ?? '-' }}
-                                </div>
-                            </td>
+							<td>
+								<div class="fw-semibold">
+									{{ $q->nama_tertanggung ?? '-' }}
+								</div>
+
+								@if(!empty($q->no_polisi))
+									<small class="text-muted d-block">
+										{{ $q->no_polisi }}
+									</small>
+								@endif
+							</td>
                             <td>
                                 <div class="fw-semibold">
                                     {{ $q->jenis_kendaraan ?? '-' }}
